@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import SiteLayout from '../components/SiteLayout';
 import { waURL } from '../contato';
@@ -71,7 +70,6 @@ const TRATAMENTOS = [
 ];
 
 export default function PrivacidadePage() {
-  useEffect(() => { document.title = 'Política de Privacidade · House Tech Sistemas'; }, []);
 
   return (
     <SiteLayout>

@@ -12,10 +12,32 @@
       "**/.*",
       "**/node_modules/**"
     ],
+    "cleanUrls": true,
+    "trailingSlash": false,
     "rewrites": [
       {
-        "source": "**",
-        "destination": "/index.html"
+        "source": "/cliente",
+        "destination": "/app.html"
+      },
+      {
+        "source": "/novo",
+        "destination": "/app.html"
+      },
+      {
+        "source": "/kanban",
+        "destination": "/app.html"
+      },
+      {
+        "source": "/treinamentos",
+        "destination": "/app.html"
+      },
+      {
+        "source": "/suporte",
+        "destination": "/app.html"
+      },
+      {
+        "source": "/suporte/**",
+        "destination": "/app.html"
       }
     ],
     "headers": [
@@ -41,6 +63,24 @@
           {
             "key": "Permissions-Policy",
             "value": "camera=(), microphone=(), geolocation=()"
+          }
+        ]
+      },
+      {
+        "source": "{/cliente,/novo,/kanban,/treinamentos,/suporte,/suporte/**,/app.html,/404.html}",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          }
+        ]
+      },
+      {
+        "source": "/assets/*.@(js|css|woff|woff2)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
           }
         ]
       }
