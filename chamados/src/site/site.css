@@ -465,3 +465,36 @@
 .ht-site .privacy a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
 .ht-site .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--muted); cursor: pointer; text-align: left; }
 .ht-site .consent input { margin-top: 3px; width: 18px; height: 18px; flex: none; accent-color: var(--gold); }
+
+/* Carrossel no celular (protótipo). No computador, .carr-item some do layout (display: contents) e a grade original continua igual. */
+.ht-site .carr { min-width: 0; display: grid; gap: 14px; }
+.ht-site .carr-item { display: contents; }
+.ht-site .carr-abas, .ht-site .carr-nav { display: none; }
+@media (max-width: 640px) {
+  .ht-site .carr-trilho { display: flex !important; gap: 12px !important; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; margin-inline: -16px; padding: 4px 16px 6px; scroll-padding-inline: 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .ht-site .carr-trilho::-webkit-scrollbar { display: none; }
+  .ht-site .carr-item { display: block; flex: 0 0 86%; scroll-snap-align: start; scroll-snap-stop: always; min-width: 0; }
+  .ht-site .carr-item > * { height: 100%; }
+  .ht-site .carr-abas { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+  .ht-site .carr-abas::-webkit-scrollbar { display: none; }
+  .ht-site .carr-abas button { flex: none; min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--muted); font: 700 13px var(--font-body); cursor: pointer; }
+  .ht-site .carr-abas button[aria-current] { background: var(--p-tint); border-color: var(--p); color: var(--fg); }
+  .ht-site .carr-nav { display: flex; align-items: center; gap: 12px; justify-content: center; }
+  .ht-site .carr-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); font-size: 24px; line-height: 1; cursor: pointer; }
+  .ht-site .carr-nav button:disabled { opacity: .35; cursor: default; }
+  .ht-site .carr-pontos { display: flex; gap: 6px; }
+  .ht-site .carr-pontos i { width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong); transition: width .2s var(--ease), background .2s; }
+  .ht-site .carr-pontos i.on { width: 20px; border-radius: 4px; background: var(--p); }
+  .ht-site .carr-conta { font-size: 13px; color: var(--muted); font-weight: 700; min-width: 48px; text-align: center; }
+  /* Tour: cada tela vira um cartão compacto */
+  .ht-site .tour.carr-trilho .trow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; padding: 12px 12px 18px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); }
+  .ht-site .tour.carr-trilho .trow .shot { order: 0; border-radius: 12px; box-shadow: none; }
+  .ht-site .tour.carr-trilho .tcopy { gap: 10px; padding-inline: 4px; }
+  .ht-site .tour.carr-trilho .tcopy .eyebrow { display: none; } /* a aba acima já diz o assunto */
+  .ht-site .tour.carr-trilho .tcopy h3 { font-size: 20px; line-height: 1.2; }
+  .ht-site .tour.carr-trilho .tcopy p { font-size: 15px; line-height: 1.5; }
+  .ht-site .tour.carr-trilho .pain { font-size: 14px; padding: 10px 12px; }
+  .ht-site .tour.carr-trilho .checks li { font-size: 14px; }
+  .ht-site .gallery.carr-trilho figure { padding: 10px 10px 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); }
+  .ht-site .feats.carr-trilho .carr-item { flex-basis: 78%; }
+}
