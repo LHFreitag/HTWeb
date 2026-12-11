@@ -5,6 +5,7 @@ import { Em, Shot } from '../components/Shared';
 import { ProductIcon, StrokeIcon } from '../components/Icons';
 import { BotaoDemo, Urgencia } from './SiteHome';
 import { PRODUTOS } from '../data';
+import Carrossel from '../components/Carrossel';
 
 const ICONES_RECURSOS = [
   <path d="M3 12h4l3-8 4 16 3-8h4" />,
@@ -32,7 +33,7 @@ function Tour({ p }) {
               Cada tela abaixo foi capturada do {p.nome} funcionando, com dados de demonstração. Na demo, você vê tudo isso com os produtos e a rotina {lugar.startsWith('seu') ? 'do' : 'da'} {lugar}.
             </p>
           </div>
-          <div className="tour">
+          <Carrossel className="tour" nome={`Telas do ${p.nome}`} rotulos={p.tour.map((t) => t[1])}>
             {p.tour.map(([file, eyebrow, titulo, texto, dor, itens, resultado], i) => (
               <div className={`trow${i % 2 ? ' flip' : ''}`} key={file}>
                 <Shot file={file} alt={titulo} dir={p.dir} />
@@ -47,19 +48,19 @@ function Tour({ p }) {
                 </div>
               </div>
             ))}
-          </div>
+          </Carrossel>
           <Urgencia titulo={urg[0]} texto={urg[1]} />
           {p.gallery?.length > 0 && (
             <>
               <div className="section-head"><h2 style={{ fontSize: 'clamp(24px,3vw,34px)' }}>E tem muito mais por trás de cada tela</h2></div>
-              <div className="gallery">
+              <Carrossel className="gallery" nome={`Mais telas do ${p.nome}`}>
                 {p.gallery.map(([file, titulo, texto]) => (
                   <figure key={file}>
                     <Shot file={file} alt={titulo} dir={p.dir} />
                     <figcaption><b>{titulo}</b>{texto}</figcaption>
                   </figure>
                 ))}
-              </div>
+              </Carrossel>
             </>
           )}
         </div>
@@ -102,7 +103,7 @@ export default function ProductLanding({ produto }) {
       <section className="s-section alt">
         <div className="wrap">
           <div className="section-head"><h2>Recursos do {p.nome} para o dia a dia</h2></div>
-          <div className="feats">
+          <Carrossel className="feats" nome={`Recursos do ${p.nome}`}>
             {p.feats.map(([titulo, texto, resultado], i) => (
               <div className="feat" key={titulo}>
                 <span className="fi"><StrokeIcon>{ICONES_RECURSOS[i]}</StrokeIcon></span>
@@ -111,7 +112,7 @@ export default function ProductLanding({ produto }) {
                 <span className="out">→ {resultado}</span>
               </div>
             ))}
-          </div>
+          </Carrossel>
         </div>
       </section>
 

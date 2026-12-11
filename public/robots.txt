@@ -1,0 +1,5 @@
+# Site da House Tech Sistemas
+User-agent: *
+Allow: /
+
+Sitemap: https://www.htcode.com.br/sitemap.xml
