@@ -1,5 +1,6 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminRoute from './components/AdminRoute';
@@ -17,7 +18,15 @@ import TreinamentosPage from './pages/TreinamentosPage';
 import TreinamentosAdminPage from './pages/TreinamentosAdminPage';
 import NovidadesAdminPage from './pages/NovidadesAdminPage';
 import SuporteDashboardPage from './pages/SuporteDashboardPage';
+import { aplicarSeo } from './site/seo';
 import './App.css';
+
+/* Título, descrição e canônico de cada página (ver site/seo.js). */
+function SeoDaRota() {
+  const { pathname } = useLocation();
+  useEffect(() => { aplicarSeo(pathname); }, [pathname]);
+  return null;
+}
 
 function App() {
   const basename = '/';
@@ -25,6 +34,7 @@ function App() {
   return (
     <AuthProvider>
       <Router basename={basename}>
+        <SeoDaRota />
         <Routes>
           {/* Site de apresentação */}
           <Route path="/" element={<SiteHome />} />
