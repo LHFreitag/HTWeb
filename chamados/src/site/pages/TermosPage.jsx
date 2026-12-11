@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import SiteLayout from '../components/SiteLayout';
 import { EMPRESA, VERSAO_POLITICA } from '../../privacidade/empresa';
@@ -10,7 +9,6 @@ function dataBR(iso) {
 }
 
 export default function TermosPage() {
-  useEffect(() => { document.title = 'Termos de Uso · House Tech Sistemas'; }, []);
 
   return (
     <SiteLayout>

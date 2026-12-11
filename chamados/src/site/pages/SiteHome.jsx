@@ -1,3 +1,4 @@
+import Carrossel from '../components/Carrossel';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SiteLayout from '../components/SiteLayout';
@@ -138,14 +139,14 @@ function Conteudo() {
             <p className="lead">Estas telas foram capturadas do sistema funcionando, com dados de demonstração. Na demo, o consultor mostra tudo isso com a rotina do seu negócio.</p>
             <Seletor escolha={escolha} onPick={setEscolha} compacto />
           </div>
-          <div className="gallery gallery-3">
+          <Carrossel className="gallery gallery-3" nome={`Telas do ${p.nome}`} key={p.key}>
             {p.hubShots.map(([file, titulo, texto]) => (
               <figure key={file}>
                 <Shot file={file} alt={titulo} dir={p.dir} />
                 <figcaption><b>{titulo}</b>{texto}</figcaption>
               </figure>
             ))}
-          </div>
+          </Carrossel>
           <div className="hero-actions" style={{ justifyContent: 'center' }}>
             <BotaoDemo className="btn btn-gold btn-lg">Quero ver com o meu negócio</BotaoDemo>
             <Link className="btn btn-ghost btn-lg" to={`/${p.key}`}>Ver todas as telas do {p.nome}</Link>

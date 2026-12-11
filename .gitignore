@@ -80,3 +80,4 @@ build/
 backup-lgpd/
 *serviceAccount*.json
 *-firebase-adminsdk-*.json
+.prerender/
